@@ -39,8 +39,8 @@ version = '0.52.0'
 mode = 'disabled'
 
 [auth.redirections]
-clientUrl = 'http://localhost:4200'
-allowedUrls = ['http://localhost:4200']
+clientUrl = '{{ secrets.APP_URL }}'
+allowedUrls = ['{{ secrets.APP_URL }}']
 
 [auth.signUp]
 enabled = true
@@ -205,7 +205,7 @@ capacity = 1
 [provider]
 
 [storage]
-version = '0.15.1'
+version = '0.17.0'
 
 [observability]
 [observability.grafana]

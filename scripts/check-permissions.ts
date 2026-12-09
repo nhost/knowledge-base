@@ -21,6 +21,12 @@ const CHECK_CATEGORY = 'permissions-check';
 const CHECK_PREFIX = 'kb-check-';
 const RUN = Date.now().toString(36);
 
+// It signs in through Auth and reads codes from Mailhog, which only the local
+// stack has.
+if (stack.remote) {
+  throw new Error('check-permissions runs against the local stack only.');
+}
+
 const DOMAIN = localSecret('AUTH_EMAIL_DOMAIN');
 if (!/^[a-z0-9.-]+$/i.test(DOMAIN)) {
   throw new Error('AUTH_EMAIL_DOMAIN in .secrets is not a domain.');

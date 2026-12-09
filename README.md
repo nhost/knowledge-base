@@ -83,7 +83,8 @@ which Nhost requires before the email limit can change.
 
 ### Signing in locally
 
-`.secrets` sets `AUTH_EMAIL_DOMAIN` to `example.com`. Sign in with any
+`.secrets` sets `AUTH_EMAIL_DOMAIN` to `example.com` and `APP_URL`, where
+Auth redirects to, to `http://localhost:4200`. Sign in with any
 `@example.com` address and read the code in Mailhog at
 <https://local.mailhog.local.nhost.run:9543>. The seeds create no accounts.
 
@@ -101,6 +102,12 @@ which Nhost requires before the email limit can change.
 | `frontend` | Start the frontend dev server on 4200 |
 
 `make help` lists every target.
+
+`seed`, `load-content` and `check-metadata` target another project's Hasura
+when `KB_HASURA_URL` is set, for example
+`https://<subdomain>.hasura.<region>.nhost.run`, with that project's admin
+secret in `HASURA_GRAPHQL_ADMIN_SECRET`; they never send the local secret
+there. `check-permissions` runs against the local stack only.
 
 ## Content folders
 
@@ -136,6 +143,13 @@ The app fetches `/config.json` at startup and validates it with
 | `roles` | The request roles that act as each app role |
 | `signIn` | `method` is `email-code`; the optional `emailDomain` is shown on the sign-in page, which refuses other addresses before asking Auth |
 
+`pnpm -C frontend build` runs `frontend/scripts/write-config.ts` after Vite.
+When any of `KB_GRAPHQL_URL`, `KB_AUTH_URL`, `KB_SITE_TITLE` or
+`KB_EMAIL_DOMAIN` is set, it replaces `dist/config.json` with a standalone,
+email-code config built from them and validated with the same schema; the
+first three are then required. Without them, `dist/config.json` stays the
+committed local one.
+
 Every GraphQL operation is a named document in `frontend/src/graphql/` and is
 validated against per-role schema snapshots in `frontend/schema/`. After
 changing the metadata, regenerate them from the running stack with
@@ -143,17 +157,34 @@ changing the metadata, regenerate them from the running stack with
 
 ## Deploying your own
 
-1. Create an Nhost project and connect it to your fork; the Nhost GitHub
-   integration applies `nhost/` (migrations and metadata) on every push. The
-   overlay is local only, so the project runs without dev mode or the console.
-2. Set the project's secrets named in `nhost.toml`, `AUTH_EMAIL_DOMAIN` among
-   them, and change the Auth redirect URLs to your frontend's URL. Without
-   custom SMTP settings, Auth sends at most 10 emails an hour for the whole
-   project, codes included.
-3. Build `frontend/` and serve `dist/` as a single-page app, with a
-   `config.json` holding your project's GraphQL and Auth URLs, your site title
-   and `signIn` with your email domain.
-4. Load your pages: keep them in `content/` and run `contentToSql` from
-   `shared/src/content.ts` against your project through the Hasura API, or
-   write them in the editor.
-5. Set the site title in `kb.settings`. Everyone who signs in is an editor.
+1. Create an Nhost project. Before connecting it to your fork, add two
+   secrets besides the ones Nhost creates: `AUTH_EMAIL_DOMAIN`, the one
+   domain whose addresses can sign in, and `APP_URL`, your frontend's URL,
+   which Auth redirects to. A deployment fails to render `nhost.toml` while
+   either is missing. Without custom SMTP settings, Auth sends at most 10
+   emails an hour for the whole project, codes included.
+2. Connect the project to your fork. The Nhost GitHub integration applies
+   `nhost.toml`, the migrations and the metadata on every push; the overlay is
+   local only, so the project runs without dev mode or the console. The
+   service versions in `nhost.toml` replace the project's, and Storage does
+   not start on a version older than its schema, so if a new project starts
+   on newer versions, raise them in `nhost.toml` rather than lower the project.
+3. Deploy `frontend/` to Vercel with `frontend` as the root directory.
+   `frontend/vercel.json` builds with `write-config.ts --require`, which fails
+   the build unless `KB_GRAPHQL_URL`, `KB_AUTH_URL` and `KB_SITE_TITLE` are
+   set, and rewrites every path that is not a file to `index.html`. Set those
+   three and `KB_EMAIL_DOMAIN` as environment variables on the Vercel project.
+   On another host, build with the same variables and serve `dist/` as a
+   single-page app.
+4. Seeds are not applied to cloud projects. After the first deploy, add the
+   roles and the `pro` scope and load your pages from the ignored `content/`
+   folder:
+
+   ```sh
+   export KB_HASURA_URL=https://<subdomain>.hasura.<region>.nhost.run
+   export HASURA_GRAPHQL_ADMIN_SECRET=<the project's admin secret>
+   make content seed load-content check-metadata CONTENT=content
+   ```
+
+   Or write the pages in the editor.
+5. Everyone who signs in is an editor.

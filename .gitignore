@@ -4,6 +4,7 @@ node_modules/
 .nhost-code/
 /content/
 dist/
+.vercel/
 *.log
 .DS_Store
 .pnpm-store/

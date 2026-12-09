@@ -65,6 +65,13 @@ describe('nhost.toml, as a cloud project gets it', () => {
     ]);
   });
 
+  it('takes the frontend URL for redirects from a secret', () => {
+    expect(at(config, '/auth/redirections')).toEqual({
+      clientUrl: '{{ secrets.APP_URL }}',
+      allowedUrls: ['{{ secrets.APP_URL }}'],
+    });
+  });
+
   it('makes every account an editor', () => {
     expect(at(config, '/auth/user/roles')).toEqual({
       default: 'editor',
@@ -83,6 +90,7 @@ describe('nhost.toml, as a cloud project gets it', () => {
       expect(example.has(name ?? ''), name).toBe(true);
     }
     expect(example.get('AUTH_EMAIL_DOMAIN')).toBe('example.com');
+    expect(example.get('APP_URL')).toBe('http://localhost:4200');
   });
 });
 
