@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { hasuraTarget, targetAdminSecret } from './stack.ts';
+import {
+  describeTarget,
+  hasuraTarget,
+  requireLocalTarget,
+  targetAdminSecret,
+} from './stack.ts';
 
 const LOCAL = 'https://local.hasura.local.nhost.run:9543';
 
@@ -64,5 +69,41 @@ describe('targetAdminSecret', () => {
         local,
       ),
     ).toBe('remote-secret');
+  });
+});
+
+describe('requireLocalTarget', () => {
+  it('allows the local stack', () => {
+    expect(() =>
+      requireLocalTarget(hasuraTarget({}, LOCAL), 'schema'),
+    ).not.toThrow();
+  });
+
+  it('refuses a remote Hasura before any request', () => {
+    const target = hasuraTarget(
+      { KB_HASURA_URL: 'https://abc.example.com' },
+      LOCAL,
+    );
+
+    expect(() => requireLocalTarget(target, 'schema')).toThrow(
+      /schema runs against the local stack only; unset KB_HASURA_URL/,
+    );
+  });
+});
+
+describe('describeTarget', () => {
+  it('names the local stack host', () => {
+    expect(describeTarget(hasuraTarget({}, LOCAL))).toBe(
+      'local Hasura at local.hasura.local.nhost.run:9543',
+    );
+  });
+
+  it('names a remote host without its path', () => {
+    const target = hasuraTarget(
+      { KB_HASURA_URL: 'https://abc.example.com/' },
+      LOCAL,
+    );
+
+    expect(describeTarget(target)).toBe('remote Hasura at abc.example.com');
   });
 });

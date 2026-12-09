@@ -5,7 +5,12 @@ import {
   requestRole,
 } from '@knowledge-base/shared/kb-runtime';
 import { messagesTo, waitForSignInCode } from './mailhog.ts';
-import { adminSecret, localSecret, stack } from './stack.ts';
+import {
+  adminSecret,
+  localSecret,
+  requireLocalTarget,
+  stack,
+} from './stack.ts';
 import {
   canReadCategory,
   canReadPage,
@@ -23,9 +28,7 @@ const RUN = Date.now().toString(36);
 
 // It signs in through Auth and reads codes from Mailhog, which only the local
 // stack has.
-if (stack.remote) {
-  throw new Error('check-permissions runs against the local stack only.');
-}
+requireLocalTarget(stack, 'check-permissions');
 
 const DOMAIN = localSecret('AUTH_EMAIL_DOMAIN');
 if (!/^[a-z0-9.-]+$/i.test(DOMAIN)) {

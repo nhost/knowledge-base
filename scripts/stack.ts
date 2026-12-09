@@ -55,6 +55,26 @@ export function targetAdminSecret(
   return secret;
 }
 
+// For the scripts that also use the local stack's GraphQL, Auth or Mailhog,
+// whose admin secret would otherwise come from a different target.
+export function requireLocalTarget(
+  target: Pick<HasuraTarget, 'remote'>,
+  script: string,
+): void {
+  if (target.remote) {
+    throw new Error(
+      `${script} runs against the local stack only; unset KB_HASURA_URL, which targets a remote Hasura.`,
+    );
+  }
+}
+
+export function describeTarget(
+  target: Pick<HasuraTarget, 'queryUrl' | 'remote'>,
+): string {
+  const host = new URL(target.queryUrl).host;
+  return `${target.remote ? 'remote' : 'local'} Hasura at ${host}`;
+}
+
 const hasura = hasuraTarget(process.env, serviceUrl('hasura', ''));
 
 export const stack = {

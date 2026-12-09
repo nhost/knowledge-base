@@ -7,8 +7,10 @@ import {
   type IntrospectionQuery,
   printSchema,
 } from 'graphql';
-import { adminSecret, stack } from '../../scripts/stack.ts';
+import { adminSecret, requireLocalTarget, stack } from '../../scripts/stack.ts';
 import { SCHEMA_ROLES } from '../src/graphql/roles.ts';
+
+requireLocalTarget(stack, 'pnpm -C frontend schema');
 
 for (const role of SCHEMA_ROLES) {
   const response = await fetch(stack.graphqlUrl, {

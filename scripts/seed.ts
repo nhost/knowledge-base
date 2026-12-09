@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { runSql } from './stack.ts';
+import { describeTarget, runSql, stack } from './stack.ts';
 
 const SEEDS = new URL('../nhost/seeds/default/', import.meta.url);
+
+console.info(`Seeding the ${describeTarget(stack)}.`);
 
 for (const file of readdirSync(SEEDS)
   .filter((f) => f.endsWith('.sql'))

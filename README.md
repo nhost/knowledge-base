@@ -107,7 +107,9 @@ Auth redirects to, to `http://localhost:4200`. Sign in with any
 when `KB_HASURA_URL` is set, for example
 `https://<subdomain>.hasura.<region>.nhost.run`, with that project's admin
 secret in `HASURA_GRAPHQL_ADMIN_SECRET`; they never send the local secret
-there. `check-permissions` runs against the local stack only.
+there, and they print the Hasura host they target before writing.
+`check-permissions` and `pnpm -C frontend schema` run against the local stack
+only and refuse to start while `KB_HASURA_URL` is set.
 
 ## Content folders
 
@@ -181,10 +183,15 @@ changing the metadata, regenerate them from the running stack with
    folder:
 
    ```sh
-   export KB_HASURA_URL=https://<subdomain>.hasura.<region>.nhost.run
-   export HASURA_GRAPHQL_ADMIN_SECRET=<the project's admin secret>
-   make content seed load-content check-metadata CONTENT=content
+   (
+     export KB_HASURA_URL=https://<subdomain>.hasura.<region>.nhost.run
+     export HASURA_GRAPHQL_ADMIN_SECRET=<the project's admin secret>
+     make content seed load-content check-metadata CONTENT=content
+   )
    ```
+
+   The subshell keeps both variables out of your shell, so a later local
+   `make seed` or `make load-content` cannot write to the cloud project.
 
    Or write the pages in the editor.
 5. Everyone who signs in is an editor.
