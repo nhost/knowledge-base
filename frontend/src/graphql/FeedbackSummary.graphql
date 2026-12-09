@@ -1,0 +1,26 @@
+query FeedbackSummary($pageId: uuid!) {
+  helpful: page_feedback_aggregate(
+    where: { page_id: { _eq: $pageId }, helpful: { _eq: true } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+  notHelpful: page_feedback_aggregate(
+    where: { page_id: { _eq: $pageId }, helpful: { _eq: false } }
+  ) {
+    aggregate {
+      count
+    }
+  }
+  comments: page_feedback(
+    where: { page_id: { _eq: $pageId }, comment: { _is_null: false } }
+    order_by: [{ created_at: desc }]
+    limit: 5
+  ) {
+    id
+    helpful
+    comment
+    created_at
+  }
+}

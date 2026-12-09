@@ -1,0 +1,29 @@
+contractVersion: 1
+id: samples
+title: Sample pages
+categories:
+  - slug: getting-started
+    title: Getting started
+    description: What this knowledge base is and how to write in it.
+    visibility: public
+    pages:
+      - welcome
+      - writing-pages
+      - page-templates
+  - slug: guides
+    title: Guides
+    description: Who reads which page, and how pages are stored and found.
+    visibility: external
+    pages:
+      - visibility-levels
+      - how-pages-are-stored
+      - search
+      - scoped-pages
+      - editing-access
+  - slug: operations
+    title: Operations
+    description: Running the knowledge base and fixing it when something breaks.
+    visibility: internal
+    pages:
+      - services
+      - restoring-a-page

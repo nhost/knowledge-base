@@ -1,0 +1,44 @@
+table:
+  name: user_scopes
+  schema: kb
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: userScopes
+  custom_root_fields:
+    select: userScopes
+select_permissions:
+  - role: editor
+    permission:
+      columns:
+        - user_id
+        - scope_id
+      filter: {}
+      query_root_fields:
+        - select
+      subscription_root_fields:
+        - select
+  - role: reader
+    permission:
+      columns:
+        - user_id
+        - scope_id
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+      query_root_fields:
+        - select
+      subscription_root_fields:
+        - select
+  - role: staff
+    permission:
+      columns:
+        - user_id
+        - scope_id
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+      query_root_fields:
+        - select
+      subscription_root_fields:
+        - select

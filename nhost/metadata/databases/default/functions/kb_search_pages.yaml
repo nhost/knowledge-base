@@ -1,0 +1,11 @@
+function:
+  name: search_pages
+  schema: kb
+configuration:
+  custom_name: search_pages
+  custom_root_fields: {}
+permissions:
+  - role: public
+  - role: reader
+  - role: staff
+  - role: editor

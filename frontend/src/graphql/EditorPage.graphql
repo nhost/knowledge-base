@@ -1,0 +1,22 @@
+query EditorPage($id: uuid!) {
+  pages_by_pk(id: $id) {
+    id
+    category_id
+    slug
+    title
+    summary
+    body_md
+    visibility
+    scope_id
+    status
+    position
+    published_at
+    updated_at
+    category {
+      slug
+    }
+    scope_grants {
+      user_id
+    }
+  }
+}

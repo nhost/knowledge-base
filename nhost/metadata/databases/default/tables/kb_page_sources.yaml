@@ -1,0 +1,115 @@
+table:
+  name: page_sources
+  schema: kb
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: page_sources
+  custom_root_fields: {}
+object_relationships:
+  - name: page
+    using:
+      foreign_key_constraint_on: page_id
+insert_permissions:
+  - role: editor
+    permission:
+      check: {}
+      columns:
+        - page_id
+        - kind
+        - ref
+        - detail
+        - fingerprint
+        - generated_at
+        - generator_version
+select_permissions:
+  - role: editor
+    permission:
+      columns:
+        - id
+        - page_id
+        - kind
+        - ref
+        - detail
+        - fingerprint
+        - generated_at
+        - generator_version
+      filter: {}
+  - role: public
+    permission:
+      columns:
+        - id
+        - page_id
+        - kind
+        - ref
+        - detail
+        - fingerprint
+        - generated_at
+        - generator_version
+      filter:
+        page:
+          _and:
+            - status:
+                _eq: published
+            - visibility:
+                _eq: public
+            - scope_id:
+                _is_null: true
+  - role: reader
+    permission:
+      columns:
+        - id
+        - page_id
+        - kind
+        - ref
+        - detail
+        - fingerprint
+        - generated_at
+        - generator_version
+      filter:
+        page:
+          _and:
+            - status:
+                _eq: published
+            - visibility:
+                _in:
+                  - public
+                  - external
+            - _or:
+                - scope_id:
+                    _is_null: true
+                - scope_grants:
+                    user_id:
+                      _eq: X-Hasura-User-Id
+  - role: staff
+    permission:
+      columns:
+        - id
+        - page_id
+        - kind
+        - ref
+        - detail
+        - fingerprint
+        - generated_at
+        - generator_version
+      filter:
+        page:
+          status:
+            _eq: published
+update_permissions:
+  - role: editor
+    permission:
+      columns:
+        - page_id
+        - kind
+        - ref
+        - detail
+        - fingerprint
+        - generated_at
+        - generator_version
+      filter: {}
+      check: {}
+delete_permissions:
+  - role: editor
+    permission:
+      filter: {}

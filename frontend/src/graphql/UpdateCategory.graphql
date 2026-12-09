@@ -1,0 +1,6 @@
+mutation UpdateCategory($id: uuid!, $set: categories_set_input!) {
+  update_categories_by_pk(pk_columns: { id: $id }, _set: $set) {
+    id
+    slug
+  }
+}

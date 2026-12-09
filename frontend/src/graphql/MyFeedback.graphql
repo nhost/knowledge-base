@@ -1,0 +1,10 @@
+query MyFeedback($pageId: uuid!, $userId: uuid!) {
+  page_feedback(
+    where: { page_id: { _eq: $pageId }, user_id: { _eq: $userId } }
+    limit: 1
+  ) {
+    id
+    helpful
+    comment
+  }
+}

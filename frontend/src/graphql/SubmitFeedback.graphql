@@ -1,0 +1,13 @@
+mutation SubmitFeedback($pageId: uuid!, $helpful: Boolean!, $comment: String) {
+  insert_page_feedback_one(
+    object: { page_id: $pageId, helpful: $helpful, comment: $comment }
+    on_conflict: {
+      constraint: page_feedback_page_id_user_id_key
+      update_columns: [helpful, comment]
+    }
+  ) {
+    id
+    helpful
+    comment
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mode": "standalone",
+  "graphqlUrl": "https://local.graphql.local.nhost.run:9543/v1",
+  "authUrl": "https://local.auth.local.nhost.run:9543/v1",
+  "siteTitle": "Knowledge base",
+  "roles": { "editor": ["editor"], "staff": ["staff"], "reader": ["reader"] },
+  "signIn": { "method": "email-code", "emailDomain": "example.com" }
+}

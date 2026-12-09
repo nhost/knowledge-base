@@ -1,0 +1,121 @@
+table:
+  name: categories
+  schema: kb
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: categories
+  custom_root_fields: {}
+array_relationships:
+  - name: pages
+    using:
+      foreign_key_constraint_on:
+        column: category_id
+        table:
+          name: pages
+          schema: kb
+  - name: scope_grants
+    using:
+      manual_configuration:
+        column_mapping:
+          scope_id: scope_id
+        insertion_order: null
+        remote_table:
+          name: user_scopes
+          schema: kb
+insert_permissions:
+  - role: editor
+    permission:
+      check: {}
+      columns:
+        - slug
+        - title
+        - description
+        - position
+        - visibility
+        - scope_id
+select_permissions:
+  - role: editor
+    permission:
+      columns:
+        - id
+        - slug
+        - title
+        - description
+        - position
+        - visibility
+        - scope_id
+        - created_at
+        - updated_at
+      filter: {}
+  - role: public
+    permission:
+      columns:
+        - id
+        - slug
+        - title
+        - description
+        - position
+        - visibility
+        - scope_id
+        - created_at
+        - updated_at
+      filter:
+        _and:
+          - visibility:
+              _eq: public
+          - scope_id:
+              _is_null: true
+  - role: reader
+    permission:
+      columns:
+        - id
+        - slug
+        - title
+        - description
+        - position
+        - visibility
+        - scope_id
+        - created_at
+        - updated_at
+      filter:
+        _and:
+          - visibility:
+              _in:
+                - public
+                - external
+          - _or:
+              - scope_id:
+                  _is_null: true
+              - scope_grants:
+                  user_id:
+                    _eq: X-Hasura-User-Id
+  - role: staff
+    permission:
+      columns:
+        - id
+        - slug
+        - title
+        - description
+        - position
+        - visibility
+        - scope_id
+        - created_at
+        - updated_at
+      filter: {}
+update_permissions:
+  - role: editor
+    permission:
+      columns:
+        - slug
+        - title
+        - description
+        - position
+        - visibility
+        - scope_id
+      filter: {}
+      check: {}
+delete_permissions:
+  - role: editor
+    permission:
+      filter: {}

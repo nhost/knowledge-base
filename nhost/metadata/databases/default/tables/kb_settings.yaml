@@ -1,0 +1,33 @@
+table:
+  name: settings
+  schema: kb
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: settings
+  custom_root_fields: {}
+select_permissions:
+  - role: editor
+    permission:
+      columns:
+        - site_title
+        - updated_at
+      filter: {}
+  - role: public
+    permission:
+      columns:
+        - site_title
+        - updated_at
+      filter: {}
+  - role: reader
+    permission:
+      columns:
+        - site_title
+        - updated_at
+      filter: {}
+  - role: staff
+    permission:
+      columns:
+        - site_title
+        - updated_at
+      filter: {}

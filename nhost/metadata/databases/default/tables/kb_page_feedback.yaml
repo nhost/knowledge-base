@@ -1,0 +1,110 @@
+table:
+  name: page_feedback
+  schema: kb
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: page_feedback
+  custom_root_fields: {}
+object_relationships:
+  - name: page
+    using:
+      foreign_key_constraint_on: page_id
+insert_permissions:
+  - role: editor
+    permission:
+      check: {}
+      set:
+        user_id: X-Hasura-User-Id
+      columns:
+        - page_id
+        - helpful
+        - comment
+  - role: reader
+    permission:
+      check: {}
+      set:
+        user_id: X-Hasura-User-Id
+      columns:
+        - page_id
+        - helpful
+        - comment
+  - role: staff
+    permission:
+      check: {}
+      set:
+        user_id: X-Hasura-User-Id
+      columns:
+        - page_id
+        - helpful
+        - comment
+select_permissions:
+  - role: editor
+    permission:
+      columns:
+        - id
+        - page_id
+        - user_id
+        - helpful
+        - comment
+        - created_at
+      filter: {}
+      allow_aggregations: true
+  - role: reader
+    permission:
+      columns:
+        - id
+        - page_id
+        - user_id
+        - helpful
+        - comment
+        - created_at
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+  - role: staff
+    permission:
+      columns:
+        - id
+        - page_id
+        - user_id
+        - helpful
+        - comment
+        - created_at
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+update_permissions:
+  - role: editor
+    permission:
+      columns:
+        - helpful
+        - comment
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+      check:
+        user_id:
+          _eq: X-Hasura-User-Id
+  - role: reader
+    permission:
+      columns:
+        - helpful
+        - comment
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+      check:
+        user_id:
+          _eq: X-Hasura-User-Id
+  - role: staff
+    permission:
+      columns:
+        - helpful
+        - comment
+      filter:
+        user_id:
+          _eq: X-Hasura-User-Id
+      check:
+        user_id:
+          _eq: X-Hasura-User-Id

@@ -1,0 +1,15 @@
+query SearchPages($q: String!) {
+  search_pages(args: { q: $q }, limit: 25) {
+    id
+    slug
+    title
+    summary
+    status
+    visibility
+    scope_id
+    category {
+      slug
+      title
+    }
+  }
+}

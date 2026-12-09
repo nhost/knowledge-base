@@ -1,0 +1,17 @@
+query EditorCategories {
+  categories(order_by: [{ position: asc }, { title: asc }]) {
+    id
+    slug
+    title
+    description
+    position
+    visibility
+    scope_id
+    scope_grants {
+      user_id
+    }
+    pages {
+      id
+    }
+  }
+}

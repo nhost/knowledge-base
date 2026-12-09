@@ -1,0 +1,177 @@
+{
+  "contractVersion": 1,
+  "id": "samples",
+  "title": "Sample pages",
+  "categories": [
+    {
+      "slug": "getting-started",
+      "title": "Getting started",
+      "description": "What this knowledge base is and how to write in it.",
+      "visibility": "public",
+      "pages": [
+        {
+          "slug": "welcome",
+          "title": "Welcome",
+          "summary": "What this knowledge base is and where to start.",
+          "kind": "overview",
+          "visibility": "public",
+          "bodyMd": "This knowledge base holds living documents: every page is stored in the\ndatabase, read when you open it and edited in the app. There is no build step\nbetween an edit and the next reader.\n\nPages are grouped into categories in the sidebar. Use the search box to find a\npage by its title, summary or body.\n\nSome pages are only shown once you sign in, and some only to staff. The\nVisibility levels guide, which signed-in users see, explains who reads what.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "README.md"
+            }
+          ]
+        },
+        {
+          "slug": "writing-pages",
+          "title": "Writing pages",
+          "summary": "How editors create, draft and publish a page.",
+          "kind": "overview",
+          "visibility": "public",
+          "bodyMd": "Editors open the editor from the account menu. A page has:\n\n| Field | Use |\n| --- | --- |\n| Title | Shown in the sidebar, the page header and search results |\n| Summary | One line under the title and in search results |\n| Body | Markdown, including tables and code blocks |\n| Visibility | Who can read the page once it is published |\n| Scope | Optional; limits the page to users granted that scope |\n\nA new page starts as a draft, which only editors see. Publishing it makes it\nvisible to everyone its visibility and scope allow.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "README.md"
+            }
+          ]
+        },
+        {
+          "slug": "page-templates",
+          "title": "Page templates",
+          "summary": "Starting points for common kinds of pages.",
+          "kind": "overview",
+          "visibility": "public",
+          "status": "draft",
+          "bodyMd": "Draft: still to add templates for a how-to page and a runbook.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "README.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "guides",
+      "title": "Guides",
+      "description": "Who reads which page, and how pages are stored and found.",
+      "visibility": "external",
+      "pages": [
+        {
+          "slug": "visibility-levels",
+          "title": "Visibility levels",
+          "summary": "Who can read a page at each visibility level.",
+          "kind": "access",
+          "visibility": "external",
+          "bodyMd": "Every category and page has one of three visibility levels:\n\n| Level | Who reads it |\n| --- | --- |\n| `public` | Anyone, signed in or not |\n| `external` | Signed-in users |\n| `internal` | Staff and editors |\n\nA page is never less restricted than its category: a public page in an\nexternal category would still be hidden from visitors, so the content tools\nreject it.\n\nDrafts are visible to editors only, whatever their visibility.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "nhost/migrations/default/1797000000000_kb/up.sql"
+            }
+          ]
+        },
+        {
+          "slug": "how-pages-are-stored",
+          "title": "How pages are stored",
+          "summary": "The tables behind categories, pages, sources and feedback.",
+          "kind": "data-model",
+          "visibility": "external",
+          "bodyMd": "Everything lives in the `kb` schema:\n\n| Table | Holds |\n| --- | --- |\n| `categories` | Slug, title, description, position, visibility and scope |\n| `pages` | One row per page, unique by category and slug, with its Markdown body |\n| `page_sources` | What each page is based on |\n| `page_feedback` | One \"was this helpful\" answer per user and page |\n| `scopes`, `user_scopes` | Named scopes and the users granted them |\n| `settings` | The site title |\n\nPublishing a page sets `published_at` once; later edits keep it.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "nhost/migrations/default/1797000000000_kb/up.sql"
+            }
+          ]
+        },
+        {
+          "slug": "search",
+          "title": "Search",
+          "summary": "How the search box ranks pages.",
+          "kind": "functions",
+          "visibility": "external",
+          "bodyMd": "The search box calls the `search_pages` function, which matches a full-text\nquery against each page's title, summary and body, in that order of weight.\n\nThe function runs with the caller's permissions, so a search never returns a\npage the reader could not open.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "nhost/migrations/default/1797000000000_kb/up.sql"
+            }
+          ]
+        },
+        {
+          "slug": "scoped-pages",
+          "title": "Pages for a scope",
+          "summary": "Limiting a page to the users granted a scope.",
+          "kind": "access",
+          "visibility": "external",
+          "scopeId": "pro",
+          "bodyMd": "A scope is a named group of users, such as Pro. A page or category with a\nscope is shown only to signed-in users granted that scope, on top of its\nvisibility level. Staff and editors see every scoped page.\n\nThis page has the `pro` scope, so signed-in users without it do not see it.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "nhost/metadata/databases/default/tables/kb_pages.yaml"
+            }
+          ]
+        },
+        {
+          "slug": "editing-access",
+          "title": "Who can edit",
+          "summary": "The roles behind reading and editing.",
+          "kind": "access",
+          "visibility": "internal",
+          "bodyMd": "Requests run as one of four roles:\n\n| Role | Reads | Writes |\n| --- | --- | --- |\n| `public` | Published public pages | Nothing |\n| `reader` | Published public and external pages, within their scopes | Their own feedback |\n| `staff` | Every published page | Their own feedback |\n| `editor` | Everything, drafts included | Categories, pages and sources |\n\nThis page is internal inside an external category, so signed-in users see the\ncategory but not this page.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "nhost/metadata/databases/default/tables/kb_pages.yaml"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "operations",
+      "title": "Operations",
+      "description": "Running the knowledge base and fixing it when something breaks.",
+      "visibility": "internal",
+      "pages": [
+        {
+          "slug": "services",
+          "title": "Services",
+          "summary": "What the knowledge base runs on.",
+          "kind": "services",
+          "visibility": "internal",
+          "bodyMd": "The knowledge base is a single-page app served as static files, talking to\nthree backend services:\n\n| Service | Use |\n| --- | --- |\n| Postgres | Stores categories, pages, sources, feedback and settings |\n| GraphQL | Serves the data and enforces each role's permissions |\n| Auth | Signs users in and issues the tokens that carry their roles |\n\nThe app reads its GraphQL and Auth URLs from `config.json` at startup.\n",
+          "sources": [
+            {
+              "kind": "manual",
+              "ref": "nhost/nhost.toml"
+            }
+          ]
+        },
+        {
+          "slug": "restoring-a-page",
+          "title": "Restoring a deleted page",
+          "summary": "What to do when a page was deleted by mistake.",
+          "kind": "runbook",
+          "visibility": "internal",
+          "bodyMd": "Deleting a page also deletes its sources and feedback.\n\n1. If the page came from a content folder, load that folder again; it\n   restores every page in it and keeps pages added in the editor.\n2. Otherwise, restore the page from the latest database backup into a\n   scratch database and copy the row back.\n3. Check the page's visibility and scope before publishing it again.\n",
+          "sources": [
+            {
+              "kind": "runbook",
+              "ref": "operations/restoring-a-page"
+            },
+            {
+              "kind": "manual",
+              "ref": "README.md"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

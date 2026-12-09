@@ -1,0 +1,10 @@
+mutation CreatePage($object: pages_insert_input!) {
+  insert_pages_one(object: $object) {
+    id
+    slug
+    status
+    category {
+      slug
+    }
+  }
+}

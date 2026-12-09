@@ -1,0 +1,173 @@
+table:
+  name: pages
+  schema: kb
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: pages
+  custom_root_fields: {}
+object_relationships:
+  - name: category
+    using:
+      foreign_key_constraint_on: category_id
+array_relationships:
+  - name: feedback
+    using:
+      foreign_key_constraint_on:
+        column: page_id
+        table:
+          name: page_feedback
+          schema: kb
+  - name: scope_grants
+    using:
+      manual_configuration:
+        column_mapping:
+          scope_id: scope_id
+        insertion_order: null
+        remote_table:
+          name: user_scopes
+          schema: kb
+  - name: sources
+    using:
+      foreign_key_constraint_on:
+        column: page_id
+        table:
+          name: page_sources
+          schema: kb
+insert_permissions:
+  - role: editor
+    permission:
+      check: {}
+      set:
+        author_id: X-Hasura-User-Id
+        updated_by: X-Hasura-User-Id
+      columns:
+        - category_id
+        - slug
+        - title
+        - summary
+        - body_md
+        - visibility
+        - scope_id
+        - status
+        - position
+select_permissions:
+  - role: editor
+    permission:
+      columns:
+        - id
+        - category_id
+        - slug
+        - title
+        - summary
+        - body_md
+        - visibility
+        - scope_id
+        - status
+        - position
+        - author_id
+        - updated_by
+        - published_at
+        - created_at
+        - updated_at
+      filter: {}
+  - role: public
+    permission:
+      columns:
+        - id
+        - category_id
+        - slug
+        - title
+        - summary
+        - body_md
+        - visibility
+        - scope_id
+        - status
+        - position
+        - author_id
+        - updated_by
+        - published_at
+        - created_at
+        - updated_at
+      filter:
+        _and:
+          - status:
+              _eq: published
+          - visibility:
+              _eq: public
+          - scope_id:
+              _is_null: true
+  - role: reader
+    permission:
+      columns:
+        - id
+        - category_id
+        - slug
+        - title
+        - summary
+        - body_md
+        - visibility
+        - scope_id
+        - status
+        - position
+        - author_id
+        - updated_by
+        - published_at
+        - created_at
+        - updated_at
+      filter:
+        _and:
+          - status:
+              _eq: published
+          - visibility:
+              _in:
+                - public
+                - external
+          - _or:
+              - scope_id:
+                  _is_null: true
+              - scope_grants:
+                  user_id:
+                    _eq: X-Hasura-User-Id
+  - role: staff
+    permission:
+      columns:
+        - id
+        - category_id
+        - slug
+        - title
+        - summary
+        - body_md
+        - visibility
+        - scope_id
+        - status
+        - position
+        - author_id
+        - updated_by
+        - published_at
+        - created_at
+        - updated_at
+      filter:
+        status:
+          _eq: published
+update_permissions:
+  - role: editor
+    permission:
+      columns:
+        - category_id
+        - slug
+        - title
+        - summary
+        - body_md
+        - visibility
+        - scope_id
+        - status
+        - position
+      filter: {}
+      check: {}
+      set:
+        updated_by: X-Hasura-User-Id
+delete_permissions:
+  - role: editor
+    permission:
+      filter: {}

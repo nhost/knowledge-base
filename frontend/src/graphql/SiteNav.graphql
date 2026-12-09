@@ -1,0 +1,22 @@
+query SiteNav {
+  categories(order_by: [{ position: asc }, { title: asc }]) {
+    id
+    slug
+    title
+    description
+    position
+    visibility
+    scope_id
+    pages(order_by: [{ position: asc }, { title: asc }]) {
+      id
+      slug
+      title
+      summary
+      status
+      visibility
+      scope_id
+      position
+      updated_at
+    }
+  }
+}

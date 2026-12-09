@@ -1,0 +1,34 @@
+table:
+  name: visibility_levels
+  schema: kb
+is_enum: true
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: visibility_levels
+  custom_root_fields: {}
+select_permissions:
+  - role: editor
+    permission:
+      columns:
+        - value
+        - comment
+      filter: {}
+  - role: public
+    permission:
+      columns:
+        - value
+        - comment
+      filter: {}
+  - role: reader
+    permission:
+      columns:
+        - value
+        - comment
+      filter: {}
+  - role: staff
+    permission:
+      columns:
+        - value
+        - comment
+      filter: {}

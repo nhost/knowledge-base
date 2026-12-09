@@ -1,0 +1,10 @@
+mutation UpdatePage($id: uuid!, $set: pages_set_input!) {
+  update_pages_by_pk(pk_columns: { id: $id }, _set: $set) {
+    id
+    slug
+    status
+    category {
+      slug
+    }
+  }
+}

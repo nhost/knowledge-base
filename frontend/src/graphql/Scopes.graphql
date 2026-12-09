@@ -1,0 +1,6 @@
+query Scopes {
+  scopes(order_by: [{ name: asc }]) {
+    id
+    name
+  }
+}

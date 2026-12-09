@@ -1,0 +1,40 @@
+table:
+  name: scopes
+  schema: kb
+configuration:
+  column_config: {}
+  custom_column_names: {}
+  custom_name: scopes
+  custom_root_fields:
+    select: scopes
+select_permissions:
+  - role: editor
+    permission:
+      columns:
+        - id
+        - name
+      filter: {}
+      query_root_fields:
+        - select
+      subscription_root_fields:
+        - select
+  - role: reader
+    permission:
+      columns:
+        - id
+        - name
+      filter: {}
+      query_root_fields:
+        - select
+      subscription_root_fields:
+        - select
+  - role: staff
+    permission:
+      columns:
+        - id
+        - name
+      filter: {}
+      query_root_fields:
+        - select
+      subscription_root_fields:
+        - select

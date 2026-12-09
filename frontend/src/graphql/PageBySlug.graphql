@@ -1,0 +1,30 @@
+query PageBySlug($category: String!, $slug: String!) {
+  pages(
+    where: { slug: { _eq: $slug }, category: { slug: { _eq: $category } } }
+    limit: 1
+  ) {
+    id
+    slug
+    title
+    summary
+    body_md
+    visibility
+    scope_id
+    status
+    published_at
+    updated_at
+    category {
+      id
+      slug
+      title
+    }
+    sources(order_by: [{ kind: asc }, { ref: asc }]) {
+      id
+      kind
+      ref
+      detail
+      generated_at
+      generator_version
+    }
+  }
+}

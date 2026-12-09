@@ -1,0 +1,9 @@
+node_modules/
+.secrets
+.nhost/
+.nhost-code/
+/content/
+dist/
+*.log
+.DS_Store
+.pnpm-store/
